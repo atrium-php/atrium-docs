@@ -14,6 +14,8 @@ php artisan queue:restart
 
 `atrium:upgrade` asks before running in production; `--force` is for deploy scripts. Run `php artisan atrium:doctor` afterwards — it exits 1 when something is wrong, so it can fail the deploy.
 
+`atrium:upgrade` clears every cache, compiled views included. A page being served at that very moment can find its compiled view gone; Atrium loads such a page once more instead of showing an error, so visitors don't notice. For a deploy with no gap at all, deploy into a new release folder and switch a symlink (Forge, Envoyer and Deployer do this), or wrap the steps in `php artisan down` / `php artisan up`.
+
 The server needs your [Flux Pro credentials](/reference/flux-ui) for `composer install` (an `auth.json` next to `composer.json`, or `COMPOSER_AUTH`).
 
 ## Domains

@@ -8,6 +8,10 @@ Nothing processes the queue. Installs, uninstalls, restores and backups wait unt
 
 Composer is changing `vendor/`; the page goes back to the app by itself when it's done (seconds to a minute). If it stays, the Composer run was interrupted: check `storage/logs/laravel.log`, finish or undo the change (`composer install`), then `php artisan up`.
 
+### "File does not exist at path …storage/framework/views/…"
+
+A compiled view was deleted while a page was using it — `view:clear` or `optimize:clear` (which `atrium:upgrade` runs) ran while the site was serving pages. Atrium reloads such a page once on its own, so you'll mostly see this in the log rather than on screen. On Windows, two requests compiling the same view at once can also fail with "rename(…): Access is denied"; it's handled the same way. Module installs run `atrium:upgrade` inside the maintenance window, so they don't cause it.
+
 ### Installing a module fails with a Composer error
 
 The queue worker runs Composer, so it needs what you need on the command line: Composer on its `PATH` (or `MODULE_COMPOSER`), write access to `vendor/`, `composer.json`, `composer.lock`, and the Flux Pro / private repository credentials. The error from Composer is on the Modules page under *Recent activity* and in the log.
