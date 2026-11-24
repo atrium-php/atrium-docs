@@ -53,7 +53,7 @@ Each appears while its [module](/packages/) is on (users also get Account → Bi
 
 ## Settings
 
-**Settings** in the sidebar opens one page per group — **General** from core, then one per enabled module that has settings (Languages, Currencies, Media, Backups, Billing, …). A group only shows to someone allowed to change at least one thing in it; `/settings` opens the first such group.
+**Settings**, last in the sidebar, holds configuration only (the pages themselves sit under Overview, Content, Communication, Access Control and System). It opens one page per group — **General** from core, then one per enabled module that has settings (Languages, Currencies, Media, Backups, Billing, …). A group only shows to someone allowed to change at least one thing in it; `/settings` opens the first such group.
 
 **General** (`settings.edit`):
 

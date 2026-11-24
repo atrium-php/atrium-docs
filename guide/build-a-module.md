@@ -68,7 +68,7 @@ Module::contribute('backoffice.nav', [
 ]);
 ```
 
-The same keys work for `account.nav` and `app.nav`, plus `'visible' => fn (?User $user) => bool` for anything a permission can't express. Any item can carry `'badge' => fn (?User $user) => ...` — a count or short text next to the label; `null`, `''` or `0` shows none. A link whose route doesn't exist, or that the user may not see, is left out; so is a parent with no visible child. In the backoffice, items without a `group` go under *System*; `'group' => null` puts one above every heading.
+The same keys work for `account.nav` and `app.nav`, plus `'visible' => fn (?User $user) => bool` for anything a permission can't express. Any item can carry `'badge' => fn (?User $user) => ...` — a count or short text next to the label; `null`, `''` or `0` shows none. A link whose route doesn't exist, or that the user may not see, is left out; so is a parent with no visible child. In the backoffice the headings come in a fixed order: *Overview*, *Content*, *Communication*, *Access Control*, *System*; a heading of your own sits just before *System*, items without a `group` go under *System*, and `'group' => null` puts one above every heading. **Settings** closes the sidebar and holds configuration only; `'parent' => 'Settings'` puts a page in its sub-list instead (Languages and Currencies do this), and a settings group can take a `'nav_label'` to tell its entry apart from a page of the same name.
 
 ## Uninstall, backup and restore
 
